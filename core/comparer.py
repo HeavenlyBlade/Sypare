@@ -215,7 +215,7 @@ def compare_clauses(
             continue
         if a_key in moved:
             status = "moved"
-        elif a_key != b_key:
+        elif a_key != b_key and not (by_a[a_key].auto and by_b[b_key].auto):
             status = "renumbered"
         else:
             continue

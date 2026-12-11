@@ -142,11 +142,11 @@ def render_report(
             f"<td>{status}</td><td>{_tags_html(tags)}</td></tr>"
         )
     summary = (
-        '<table class="sum"><tr><th>Clause</th><th>Status</th><th>Risk flags</th></tr>'
+        '<table class="sum"><tr><th>Section</th><th>Status</th><th>Risk flags</th></tr>'
         + "".join(summary_rows)
         + "</table>"
         if summary_rows
-        else '<p class="empty">No clause changes found.</p>'
+        else '<p class="empty">No section changes found.</p>'
     )
 
     cards = "".join(
@@ -174,10 +174,10 @@ def render_report(
         f"<style>{_CSS}</style></head><body>"
         "<h1>Sypare Comparison Report</h1>"
         f'<div class="sub">{escape(name_a)} vs {escape(name_b)} | '
-        f"{len(clause_changes)} clause changes | {len(table_changes)} table changes | "
+        f"{len(clause_changes)} section changes | {len(table_changes)} table changes | "
         f"{high} high-risk flags</div>"
         f"<h2>Changes at a glance</h2>{summary}"
-        f"<h2>Clause details</h2>{cards or '<p class="empty">Nothing to show.</p>'}"
+        f"<h2>Section details</h2>{cards or '<p class="empty">Nothing to show.</p>'}"
         f"<h2>Table changes</h2>{table_html}"
         f"<script>{_SCRIPT}</script></body></html>"
     )

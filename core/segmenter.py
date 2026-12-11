@@ -9,6 +9,7 @@ _SECTION = re.compile(r"^(?:SECTION|Section)\s+\d+(?:\.\d+)*\b")
 _CHAPTER = re.compile(
     r"^(?:CHAPTER|Chapter)\s+(?:[IVXLCDM]+|\d+|(?i:one|two|three|four|five|six|seven|eight|nine|ten))\b"
 )
+_SLIDE = re.compile(r"^(?:SLIDE|Slide)\s+\d+\b")
 _APPENDIX = re.compile(r"^(?:APPENDIX|Appendix)\s+(?:[A-Z]|\d+)\b")
 _DOTTED = re.compile(r"^\d+(?:\.\d+)+[.)]?\s+(?=[A-Z(\"'])")
 _SINGLE = re.compile(r"^\d+[.)]\s+(?=[A-Z(\"'])")
@@ -154,6 +155,7 @@ def _heading(line: str) -> tuple[str, str] | None:
         ("article", _ARTICLE),
         ("section", _SECTION),
         ("chapter", _CHAPTER),
+        ("slide", _SLIDE),
         ("appendix", _APPENDIX),
         ("dotted", _DOTTED),
     ):

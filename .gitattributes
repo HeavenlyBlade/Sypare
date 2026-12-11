@@ -1,0 +1,10 @@
+# Document formats are binary; never apply line-ending conversion.
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary

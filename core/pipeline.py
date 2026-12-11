@@ -50,8 +50,11 @@ def run_comparison(
         if doc_b.tables:
             text_b = _drop_table_lines(text_b)
 
+    by_paragraph = doc_a.file_type == "docx" and doc_b.file_type == "docx"
     clause_changes = compare_clauses(
-        segment_text(text_a), segment_text(text_b), ignore_case
+        segment_text(text_a, paragraphs_if_flat=by_paragraph),
+        segment_text(text_b, paragraphs_if_flat=by_paragraph),
+        ignore_case,
     )
     table_changes = compare_tables(doc_a.tables, doc_b.tables, ignore_case)
 
