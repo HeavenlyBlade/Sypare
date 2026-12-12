@@ -9,3 +9,6 @@ report_test.html
 *.log
 Thumbs.db
 .DS_Store
+
+# Sample/test output files
+sample_docs/*.html

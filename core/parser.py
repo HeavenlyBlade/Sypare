@@ -10,7 +10,8 @@ from docx import Document
 from docx.oxml.ns import qn
 from docx.table import Table
 from docx.text.paragraph import Paragraph
-from lxml import etree, html as lxml_html
+from lxml import etree
+from lxml import html as lxml_html
 from openpyxl import load_workbook
 from pdfminer.high_level import extract_pages
 from pdfminer.layout import LAParams, LTFigure, LTTextContainer
@@ -305,7 +306,9 @@ def _parse_pptx(path: Path) -> ParsedDocument:
         if slide.has_notes_slide and slide.notes_slide.notes_text_frame:
             notes = slide.notes_slide.notes_text_frame.text.strip()
             if notes:
-                lines.extend(line.strip() for line in notes.splitlines() if line.strip())
+                lines.extend(
+                    line.strip() for line in notes.splitlines() if line.strip()
+                )
         pages.append("\n".join(lines))
 
     return ParsedDocument(
@@ -434,8 +437,7 @@ def _parse_html(path: Path) -> ParsedDocument:
             rows: list[list[str]] = []
             for tr in node.xpath(".//tr"):
                 cells = [
-                    " ".join(td.text_content().split())
-                    for td in tr.xpath("./th|./td")
+                    " ".join(td.text_content().split()) for td in tr.xpath("./th|./td")
                 ]
                 if any(cells):
                     rows.append(cells)
@@ -536,9 +538,7 @@ def parse_document(file_path: str | Path) -> ParsedDocument:
     parser = _PARSERS.get(suffix)
     if parser is None:
         supported = ", ".join(sorted(_PARSERS))
-        raise ParserError(
-            f"Unsupported file type '{suffix}'. Supported: {supported}."
-        )
+        raise ParserError(f"Unsupported file type '{suffix}'. Supported: {supported}.")
 
     try:
         result = parser(path)
