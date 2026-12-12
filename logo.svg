@@ -1,0 +1,29 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="95" fill="#2563eb" opacity="0.1"/>
+  
+  <!-- Main brand circle -->
+  <circle cx="100" cy="100" r="85" fill="#2563eb"/>
+  
+  <!-- Document comparison icon - left document -->
+  <rect x="55" y="60" width="35" height="50" rx="3" fill="white" opacity="0.9"/>
+  <line x1="62" y1="70" x2="83" y2="70" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+  <line x1="62" y1="78" x2="83" y2="78" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+  <line x1="62" y1="86" x2="78" y2="86" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Document comparison icon - right document (slightly offset/different) -->
+  <rect x="110" y="60" width="35" height="50" rx="3" fill="white" opacity="0.9"/>
+  <line x1="117" y1="70" x2="138" y2="70" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="117" y1="78" x2="138" y2="78" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+  <line x1="117" y1="86" x2="133" y2="86" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Comparison arrows -->
+  <path d="M 92 75 L 108 75" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 105 72 L 108 75 L 105 78" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 108 90 L 92 90" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 95 87 L 92 90 L 95 93" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Brand text -->
+  <text x="100" y="145" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="bold" fill="white" text-anchor="middle">Sy</text>
+  <text x="100" y="165" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="white" text-anchor="middle" opacity="0.9">PARE</text>
+</svg>
